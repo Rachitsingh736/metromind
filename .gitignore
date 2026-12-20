@@ -1,0 +1,45 @@
+# Maven output
+target/
+
+# IDE and editor
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+.vscode/
+*.swp
+
+# Operating system
+.DS_Store
+
+# Local secrets. Real values stay outside the repository.
+.env
+.env.*
+!.env.example
+*.local
+application-local.properties
+credentials.json
+*.pem
+*.p12
+
+# Database dumps and backups. Migration scripts under db/ stay tracked.
+backups/
+backup/
+*.sql.gz
+*.dump
+*.bak
+
+# Logs
+*.log
+
+# Local database exports, generated files and OS metadata
+db/reports/
+*.zip
+*.class
+*.sql.bak
+*backup*.sql
+*dump*.sql
+__MACOSX/
+._*
+Thumbs.db

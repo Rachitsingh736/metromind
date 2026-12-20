@@ -1,0 +1,159 @@
+.root-sim {
+    -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    -fx-background-color: #f4f6f8;
+}
+
+.top-bar {
+    -fx-background-color: #0f2744;
+    -fx-padding: 16 24 16 24;
+}
+
+.brand-title {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+.brand-subtitle {
+    -fx-text-fill: #c5d4e8;
+    -fx-font-size: 12px;
+}
+
+.accent-bar {
+    -fx-background-color: #c8102e;
+    -fx-min-height: 4px;
+    -fx-max-height: 4px;
+}
+
+.sidebar {
+    -fx-background-color: #132a46;
+    -fx-padding: 20 16 20 16;
+    -fx-pref-width: 250px;
+}
+
+.sidebar-label {
+    -fx-text-fill: #9fb3cc;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.combo {
+    -fx-background-color: #1d3b5c;
+    -fx-text-fill: white;
+}
+
+.content {
+    -fx-padding: 20 24 16 24;
+    -fx-background-color: #f4f6f8;
+}
+
+.card {
+    -fx-background-color: #ffffff;
+    -fx-padding: 16;
+    -fx-border-color: #d8dee6;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+}
+
+.section-title {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0f2744;
+}
+
+.kpi-label {
+    -fx-text-fill: #64748b;
+    -fx-font-size: 11px;
+}
+
+.kpi-value {
+    -fx-text-fill: #0f2744;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.message {
+    -fx-text-fill: #334155;
+    -fx-font-size: 13px;
+}
+
+.completion {
+    -fx-text-fill: #0f766e;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.btn {
+    -fx-background-radius: 6;
+    -fx-padding: 8 14 8 14;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.btn-primary {
+    -fx-background-color: #0f766e;
+    -fx-text-fill: white;
+}
+
+.btn-secondary {
+    -fx-background-color: #e2e8f0;
+    -fx-text-fill: #0f2744;
+}
+
+.btn-warn {
+    -fx-background-color: #d97706;
+    -fx-text-fill: white;
+}
+
+.btn-danger {
+    -fx-background-color: #c8102e;
+    -fx-text-fill: white;
+}
+
+.btn:disabled {
+    -fx-opacity: 0.45;
+}
+
+.stop-chip {
+    -fx-background-radius: 16;
+    -fx-padding: 6 12 6 12;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.stop-done {
+    -fx-background-color: #ccfbf1;
+    -fx-text-fill: #0f766e;
+}
+
+.stop-current {
+    -fx-background-color: #c8102e;
+    -fx-text-fill: white;
+}
+
+.stop-next {
+    -fx-background-color: #e2e8f0;
+    -fx-text-fill: #475569;
+}
+
+.stop-closed {
+    -fx-background-color: #fef3c7;
+    -fx-text-fill: #92400e;
+}
+
+.log {
+    -fx-background-color: #0f2744;
+    -fx-control-inner-background: #0f2744;
+    -fx-text-fill: #e2e8f0;
+}
+
+.disclaimer {
+    -fx-text-fill: #64748b;
+    -fx-font-size: 11px;
+    -fx-padding: 8 24 12 24;
+}
+
+.interval-note {
+    -fx-text-fill: #94a3b8;
+    -fx-font-size: 11px;
+}

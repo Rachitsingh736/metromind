@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.geometry.Pos?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.metromind.controller.LoginController"
+            styleClass="root-auth"
+            stylesheets="@../css/auth.css">
+
+    <center>
+        <VBox alignment="CENTER" spacing="18.0">
+            <padding>
+                <Insets top="28.0" right="28.0" bottom="28.0" left="28.0"/>
+            </padding>
+
+            <VBox alignment="CENTER" spacing="16.0" maxWidth="420.0" styleClass="auth-card">
+                <Label text="METROMIND" styleClass="brand-mark"/>
+                <Label text="MetroMind" styleClass="brand-title"/>
+                <Label text="Intelligent Metro Management &amp; Simulation System"
+                       styleClass="brand-subtitle"
+                       wrapText="true"
+                       maxWidth="340.0"/>
+
+                <VBox spacing="6.0">
+                    <Label text="Username" styleClass="field-label"/>
+                    <TextField fx:id="usernameField"
+                               promptText="Enter username"
+                               styleClass="auth-field"/>
+                </VBox>
+
+                <VBox spacing="6.0">
+                    <Label text="Password" styleClass="field-label"/>
+                    <StackPane>
+                        <PasswordField fx:id="passwordField"
+                                       promptText="Enter password"
+                                       styleClass="auth-field password-field"/>
+                        <TextField fx:id="visiblePasswordField"
+                                   promptText="Enter password"
+                                   visible="false"
+                                   managed="false"
+                                   styleClass="auth-field password-field"/>
+                        <ToggleButton fx:id="togglePasswordButton"
+                                      mnemonicParsing="false"
+                                      focusTraversable="true"
+                                      styleClass="password-eye">
+                            <StackPane.alignment>
+                                <Pos fx:constant="CENTER_RIGHT"/>
+                            </StackPane.alignment>
+                        </ToggleButton>
+                    </StackPane>
+                </VBox>
+
+                <Button fx:id="loginButton"
+                        text="Login"
+                        onAction="#handleLogin"
+                        maxWidth="Infinity"
+                        defaultButton="true"
+                        styleClass="primary-button"/>
+
+                <HBox alignment="CENTER" spacing="10.0">
+                    <ProgressIndicator fx:id="busyIndicator"
+                                       prefWidth="18"
+                                       prefHeight="18"
+                                       visible="false"/>
+                    <Label fx:id="statusLabel" styleClass="status-line"/>
+                </HBox>
+
+                <Label fx:id="messageLabel"
+                       wrapText="true"
+                       maxWidth="340.0"
+                       styleClass="message-error"/>
+
+                <Button fx:id="registerLink"
+                        text="Passenger Registration"
+                        onAction="#handleOpenRegistration"
+                        styleClass="link-button"/>
+
+                <Label text="Academic simulation inspired by urban metro operations. Not affiliated with Delhi Metro Rail Corporation."
+                       wrapText="true"
+                       maxWidth="340.0"
+                       styleClass="disclaimer"/>
+            </VBox>
+        </VBox>
+    </center>
+</BorderPane>

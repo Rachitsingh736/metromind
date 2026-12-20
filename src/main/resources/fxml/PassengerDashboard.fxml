@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.geometry.Pos?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.TitledPane?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:id="passengerRoot"
+            fx:controller="com.metromind.controller.PassengerDashboardController"
+            styleClass="admin-root"
+            prefWidth="1280"
+            prefHeight="800">
+
+    <top>
+        <BorderPane styleClass="top-bar">
+            <left>
+                <VBox spacing="2">
+                    <Label text="METROMIND" styleClass="brand-kicker"/>
+                    <Label text="MetroMind" styleClass="brand-title"/>
+                    <Label text="Passenger Portal" styleClass="brand-sub"/>
+                </VBox>
+            </left>
+            <right>
+                <HBox spacing="16" alignment="CENTER_RIGHT">
+                    <VBox alignment="CENTER_RIGHT" spacing="2">
+                        <Label fx:id="sessionUserLabel" text="Passenger" styleClass="session-label"/>
+                        <Label fx:id="sessionMetaLabel" text="" styleClass="clock-label"/>
+                    </VBox>
+                    <Button text="Logout" onAction="#handleLogout" styleClass="logout-button"/>
+                </HBox>
+            </right>
+        </BorderPane>
+    </top>
+
+    <left>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="sidebar">
+            <VBox spacing="4" styleClass="sidebar">
+                <TitledPane text="Overview" expanded="true" collapsible="true">
+                    <Button fx:id="navDashboard" text="Dashboard" onAction="#handleHome"
+                            styleClass="nav-button" maxWidth="Infinity"/>
+                </TitledPane>
+                <TitledPane text="Journeys" expanded="true" collapsible="true">
+                    <VBox spacing="2">
+                        <Button fx:id="navPlan" text="Plan Journey" onAction="#handlePlanJourney" styleClass="nav-button" maxWidth="Infinity"/>
+                        <Button fx:id="navJourneys" text="My Journeys" onAction="#handleMyJourneys" styleClass="nav-button" maxWidth="Infinity"/>
+                        <Button fx:id="navBook" text="Book Ticket" onAction="#handleBookTicket" styleClass="nav-button" maxWidth="Infinity"/>
+                        <Button fx:id="navTickets" text="My Tickets" onAction="#handleMyTickets" styleClass="nav-button" maxWidth="Infinity"/>
+                    </VBox>
+                </TitledPane>
+                <TitledPane text="MetroCard" expanded="true" collapsible="true">
+                    <VBox spacing="2">
+                        <Button fx:id="navCard" text="My MetroCard" onAction="#handleMyMetroCard" styleClass="nav-button" maxWidth="Infinity"/>
+                        <Button fx:id="navRecharge" text="Recharge" onAction="#handleRecharge" styleClass="nav-button" maxWidth="Infinity"/>
+                        <Button fx:id="navHistory" text="Transaction History" onAction="#handleTransactionHistory" styleClass="nav-button" maxWidth="Infinity"/>
+                    </VBox>
+                </TitledPane>
+                <TitledPane text="Network" expanded="true" collapsible="true">
+                    <VBox spacing="2">
+                        <Button fx:id="navTrainStatus" text="Train Tracker" onAction="#handleTrainStatus" styleClass="nav-button" maxWidth="Infinity"/>
+                        <Button fx:id="navTimetable" text="Metro Timetable" onAction="#handlePassengerTimetable" styleClass="nav-button" maxWidth="Infinity"/>
+                        <Button fx:id="navExploreMap" text="Explore Metro Map" onAction="#handleExploreMap" styleClass="nav-button" maxWidth="Infinity"/>
+                    </VBox>
+                </TitledPane>
+                <TitledPane text="Account" expanded="true" collapsible="true">
+                    <VBox spacing="2">
+                        <Button fx:id="navProfile" text="My Profile" onAction="#handleMyProfile" styleClass="nav-button" maxWidth="Infinity"/>
+                        <Button fx:id="navValidate" text="Ticket Validation" onAction="#handleValidateTicket" styleClass="nav-button" maxWidth="Infinity"/>
+                    </VBox>
+                </TitledPane>
+            </VBox>
+        </ScrollPane>
+    </left>
+
+    <center>
+        <StackPane fx:id="contentHost">
+            <ScrollPane fx:id="overviewPane" fitToWidth="true" styleClass="workspace">
+                <VBox spacing="16">
+                    <Label fx:id="welcomeLabel" text="Welcome back" styleClass="page-title"/>
+                    <Label text="Plan trips, book tickets, and manage your MetroCard. Academic simulation only."
+                           wrapText="true" styleClass="page-sub"/>
+                    <HBox spacing="8">
+                        <Button text="Plan Journey" onAction="#handlePlanJourney" styleClass="ghost-button"/>
+                        <Button text="Book Ticket" onAction="#handleBookTicket" styleClass="ghost-button"/>
+                        <Button text="My MetroCard" onAction="#handleMyMetroCard" styleClass="ghost-button"/>
+                        <Button text="My Tickets" onAction="#handleMyTickets" styleClass="ghost-button"/>
+                    </HBox>
+                    <Label fx:id="overviewStatusLabel" text="" styleClass="status-ok"/>
+                    <FlowPane hgap="12" vgap="12">
+                        <VBox spacing="4" styleClass="kpi-card">
+                            <Label text="MetroCard balance" styleClass="kpi-label"/>
+                            <Label fx:id="kpiBalance" text="—" styleClass="kpi-value"/>
+                            <Label fx:id="kpiCardStatus" text="" styleClass="kpi-note"/>
+                        </VBox>
+                        <VBox spacing="4" styleClass="kpi-card">
+                            <Label text="Unbooked journeys" styleClass="kpi-label"/>
+                            <Label fx:id="kpiPlanned" text="—" styleClass="kpi-value"/>
+                            <Label text="Eligible to book. Ticketed journeys stay in My Journeys."
+                                   wrapText="true" styleClass="kpi-note"/>
+                        </VBox>
+                        <VBox spacing="4" styleClass="kpi-card">
+                            <Label text="BOOKED tickets" styleClass="kpi-label"/>
+                            <Label fx:id="kpiBooked" text="—" styleClass="kpi-value"/>
+                            <Label text="Still inside 150 minutes. Expired tickets are listed in My Tickets."
+                                   wrapText="true" styleClass="kpi-note"/>
+                        </VBox>
+                    </FlowPane>
+                    <Label text="Not affiliated with Delhi Metro Rail Corporation. Fares are academic demo values."
+                           wrapText="true" styleClass="disclaimer"/>
+                </VBox>
+            </ScrollPane>
+            <ScrollPane fx:id="moduleHost" fitToWidth="true" fitToHeight="true"
+                        visible="false" managed="false" styleClass="workspace"/>
+        </StackPane>
+    </center>
+</BorderPane>

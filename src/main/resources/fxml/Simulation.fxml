@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.metromind.controller.SimulationController"
+            prefWidth="1180"
+            prefHeight="720"
+            styleClass="root-sim">
+
+    <top>
+        <VBox>
+            <BorderPane styleClass="top-bar">
+                <left>
+                    <VBox spacing="4">
+                        <Label text="MetroMind Operations" styleClass="brand-title"/>
+                        <Label text="Academic Delhi Metro-inspired simulation. Not an official DMRC application."
+                               styleClass="brand-subtitle"/>
+                    </VBox>
+                </left>
+            </BorderPane>
+            <Region styleClass="accent-bar"/>
+        </VBox>
+    </top>
+
+    <left>
+        <VBox spacing="12" styleClass="sidebar">
+            <Label text="TRAIN" styleClass="sidebar-label"/>
+            <ComboBox fx:id="trainCombo" maxWidth="Infinity" promptText="Select train"/>
+            <Label text="ROUTE" styleClass="sidebar-label"/>
+            <ComboBox fx:id="routeCombo" maxWidth="Infinity" promptText="Select route"/>
+            <Label text="INTERVAL" styleClass="sidebar-label"/>
+            <ComboBox fx:id="speedCombo" maxWidth="Infinity"/>
+            <Label text="These intervals are simulated. They are not real metro travel times."
+                   wrapText="true"
+                   styleClass="interval-note"/>
+            <Separator/>
+            <Button fx:id="startButton" text="Start Simulation" maxWidth="Infinity"
+                    styleClass="btn, btn-primary" onAction="#handleStart"/>
+            <Button fx:id="pauseButton" text="Pause" maxWidth="Infinity"
+                    styleClass="btn, btn-warn" onAction="#handlePause"/>
+            <Button fx:id="resumeButton" text="Resume" maxWidth="Infinity"
+                    styleClass="btn, btn-primary" onAction="#handleResume"/>
+            <Button fx:id="stopButton" text="Stop" maxWidth="Infinity"
+                    styleClass="btn, btn-secondary" onAction="#handleStop"/>
+            <Button fx:id="nextButton" text="Next Station" maxWidth="Infinity"
+                    styleClass="btn, btn-secondary" onAction="#handleNextStation"/>
+            <Button fx:id="resetButton" text="Reset Demo" maxWidth="Infinity"
+                    styleClass="btn, btn-danger" onAction="#handleResetDemo"
+                    visible="false" managed="false"/>
+        </VBox>
+    </left>
+
+    <center>
+        <VBox spacing="16" styleClass="content">
+            <Label fx:id="completionBanner" text="" styleClass="completion"/>
+            <GridPane hgap="16" vgap="12" styleClass="card">
+                <Label text="Train" styleClass="kpi-label" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <Label fx:id="trainNumberValue" text="—" styleClass="kpi-value"
+                       GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                <Label text="Route" styleClass="kpi-label" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                <Label fx:id="routeNameValue" text="—" styleClass="kpi-value"
+                       GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                <Label text="Previous" styleClass="kpi-label" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+                <Label fx:id="previousStationValue" text="—" styleClass="kpi-value"
+                       GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+                <Label text="Current" styleClass="kpi-label" GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+                <Label fx:id="currentStationValue" text="—" styleClass="kpi-value"
+                       GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+                <Label text="Next" styleClass="kpi-label" GridPane.columnIndex="4" GridPane.rowIndex="0"/>
+                <Label fx:id="nextStationValue" text="—" styleClass="kpi-value"
+                       GridPane.columnIndex="4" GridPane.rowIndex="1"/>
+                <Label text="Train status" styleClass="kpi-label" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                <Label fx:id="trainStatusValue" text="—" styleClass="kpi-value"
+                       GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                <Label text="Simulation" styleClass="kpi-label" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                <Label fx:id="simStateValue" text="IDLE" styleClass="kpi-value"
+                       GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+                <Label text="Progress" styleClass="kpi-label" GridPane.columnIndex="2" GridPane.rowIndex="2"/>
+                <Label fx:id="progressValue" text="0 / 0" styleClass="kpi-value"
+                       GridPane.columnIndex="2" GridPane.rowIndex="3"/>
+                <Label text="Step" styleClass="kpi-label" GridPane.columnIndex="3" GridPane.rowIndex="2"/>
+                <Label fx:id="stepValue" text="0" styleClass="kpi-value"
+                       GridPane.columnIndex="3" GridPane.rowIndex="3"/>
+                <Label text="Updated" styleClass="kpi-label" GridPane.columnIndex="4" GridPane.rowIndex="2"/>
+                <Label fx:id="clockValue" text="—" styleClass="kpi-value"
+                       GridPane.columnIndex="4" GridPane.rowIndex="3"/>
+            </GridPane>
+
+            <VBox spacing="8" styleClass="card">
+                <Label text="ROUTE PROGRESS" styleClass="section-title"/>
+                <FlowPane fx:id="progressBox" hgap="8" vgap="8"/>
+            </VBox>
+
+            <Label fx:id="messageLabel" text="Select a train and route to begin."
+                   wrapText="true" styleClass="message"/>
+
+            <VBox spacing="8" styleClass="card" VBox.vgrow="ALWAYS">
+                <Label text="SIMULATION EVENTS" styleClass="section-title"/>
+                <ListView fx:id="eventLog" prefHeight="180"/>
+            </VBox>
+        </VBox>
+    </center>
+
+    <bottom>
+        <Label fx:id="disclaimerLabel"
+               text="Academic simulation. Stations come from the local database. Movement intervals are simulated."
+               wrapText="true"
+               styleClass="disclaimer"/>
+    </bottom>
+</BorderPane>
